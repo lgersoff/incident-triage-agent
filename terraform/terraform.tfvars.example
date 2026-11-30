@@ -1,0 +1,4 @@
+project_id      = "your-sandbox-gcp-project-id"
+region          = "us-central1"
+service_name    = "incident-triage-agent"
+container_image = "us-central1-docker.pkg.dev/your-sandbox-gcp-project-id/agents/incident-triage-agent:latest"

@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+dist/
+build/
+
+# Secrets & local state
+.env
+.env.local
+*.db
+*.sqlite3
+
+# Terraform
+terraform/.terraform/
+terraform/*.tfstate
+terraform/*.tfstate.*
+terraform/*.tfvars
+!terraform/terraform.tfvars.example
+
+# Tests & caches
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.adk/
