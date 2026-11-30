@@ -63,7 +63,7 @@ def create_agent_hierarchy(settings: Settings | None = None) -> LlmAgent:
         output_key="remediation_outcome",
     )
 
-    # Sequential multi-agent pipeline: Triage (Flash) -> RCA Planner (Pro) -> Executor (Flash + HITL)
+    # Sequential multi-agent pipeline: Triage (Flash) -> RCA (Pro) -> Executor (Flash + HITL)
     incident_pipeline = SequentialAgent(
         name="incident_response_pipeline",
         description=(

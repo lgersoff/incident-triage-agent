@@ -41,7 +41,9 @@ SYNTHETIC_SERVICES: dict[str, dict] = {
                 "severity": "WARNING",
                 "service_name": "checkout-api",
                 "trace_id": "trace-synth-9003",
-                "message": "Readiness probe latency exceeded 1500ms threshold on pod checkout-api-7b.",
+                "message": (
+                    "Readiness probe latency exceeded 1500ms threshold on pod checkout-api-7b."
+                ),
             },
         ],
     },
@@ -65,7 +67,9 @@ SYNTHETIC_SERVICES: dict[str, dict] = {
                 "severity": "WARNING",
                 "service_name": "inventory-worker",
                 "trace_id": "trace-synth-8002",
-                "message": "Transient retry on synthetic warehouse SKU-9910; succeeded on attempt 2.",
+                "message": (
+                    "Transient retry on synthetic warehouse SKU-9910; succeeded on attempt 2."
+                ),
             },
         ],
     },

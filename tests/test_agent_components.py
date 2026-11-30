@@ -93,7 +93,10 @@ def test_pii_redactor_scrubs_sensitive_fields() -> None:
     """PII redactor removes emails, phone numbers, SSNs, and credit cards recursively."""
     redactor = PIIRedactor(use_cloud_dlp=False)
     sample = {
-        "log": "User jane.doe@example.com phone 555-019-2834 card 4111-1111-1111-1234 ssn 123-45-6789"
+        "log": (
+            "User jane.doe@example.com phone 555-019-2834 "
+            "card 4111-1111-1111-1234 ssn 123-45-6789"
+        )
     }
     scrubbed = redactor.redact_payload(sample)
     assert "jane.doe@example.com" not in scrubbed["log"]
@@ -119,7 +122,9 @@ async def test_async_memory_consolidation_scrubs_and_persists(tmp_path: Path) ->
     record = IncidentMemoryRecord(
         session_id="sess-99",
         user_id="sre-alice",
-        incident_summary="checkout-api outage reported by jane.doe@example.com; rolled back to v2.4.1",
+        incident_summary=(
+            "checkout-api outage reported by jane.doe@example.com; rolled back to v2.4.1"
+        ),
         services_involved=["checkout-api"],
         resolved_actions=["rollback_production_deployment:v2.4.1"],
     )
@@ -136,7 +141,8 @@ def test_secret_manager_env_fallback(monkeypatch: pytest.MonkeyPatch) -> None:
     """SecretManagerClient loads from env fallback in local dev and errors if missing."""
     monkeypatch.setenv("TEST_DEMO_SECRET", "synthetic-secret-val")
     client = SecretManagerClient(project_id="synthetic-demo", use_secret_manager=False)
-    assert client.get_secret("demo-secret", env_fallback="TEST_DEMO_SECRET") == "synthetic-secret-val"
+    secret = client.get_secret("demo-secret", env_fallback="TEST_DEMO_SECRET")
+    assert secret == "synthetic-secret-val"
 
     with pytest.raises(RuntimeError):
         client.get_secret("missing-secret", env_fallback="UNSET_VAR_XYZ")

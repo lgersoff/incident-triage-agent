@@ -27,7 +27,9 @@ def _make_pii_scrubbing_processor(redactor: PIIRedactor):
     return _processor
 
 
-def configure_observability(settings: Settings | None = None) -> tuple[Any, trace.Tracer, PIIRedactor]:
+def configure_observability(
+    settings: Settings | None = None,
+) -> tuple[Any, trace.Tracer, PIIRedactor]:
     """Initialize structured JSON logging, OpenTelemetry tracing, and PII redaction."""
     global _OBSERVABILITY_INITIALIZED
     cfg = settings or get_settings()

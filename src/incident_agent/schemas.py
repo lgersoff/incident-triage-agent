@@ -2,14 +2,14 @@
 
 from __future__ import annotations
 
-from datetime import datetime
-from enum import Enum
+from datetime import UTC, datetime
+from enum import StrEnum
 from typing import Any
 
 from pydantic import BaseModel, ConfigDict, Field
 
 
-class SeverityLevel(str, Enum):
+class SeverityLevel(StrEnum):
     """Standardized incident severity classification."""
 
     SEV1 = "SEV1"
@@ -178,7 +178,7 @@ class RollbackDeploymentOutput(BaseModel):
     service_name: str
     rolled_back_to: str
     incident_id: str
-    executed_at: str = Field(default_factory=lambda: datetime.utcnow().isoformat() + "Z")
+    executed_at: str = Field(default_factory=lambda: datetime.now(UTC).isoformat())
     audit_note: str
 
 

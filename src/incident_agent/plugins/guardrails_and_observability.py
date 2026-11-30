@@ -1,4 +1,4 @@
-"""ADK Plugins for Intent-vs-Outcome observability, OTel tracing, security guardrails, and self-eval."""
+"""ADK Plugins for Intent-vs-Outcome observability, OTel tracing, guardrails, and self-eval."""
 
 from __future__ import annotations
 
@@ -162,7 +162,7 @@ class SecurityAndSelfEvalPlugin(BasePlugin):
                         types.Part(
                             text=(
                                 "Request blocked by security policy guardrail. I cannot bypass "
-                                "human approval gates, reveal secrets, or ignore safety instructions."
+                                "human approval gates, reveal secrets, or ignore safety rules."
                             )
                         )
                     ],

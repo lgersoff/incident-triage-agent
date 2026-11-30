@@ -29,7 +29,7 @@ def _load_golden_cases() -> list[dict]:
 
 @pytest.mark.parametrize("case", _load_golden_cases(), ids=lambda c: c["eval_id"])
 def test_golden_dataset_deterministic_regression(case: dict) -> None:
-    """Deterministic regression check over golden dataset scenarios (runs in CI without API keys)."""
+    """Deterministic regression check over golden dataset scenarios (runs in CI without keys)."""
     turn = case["conversation"][0]
     prompt = turn["user_content"]["parts"][0]["text"]
     props = turn["expected_properties"]

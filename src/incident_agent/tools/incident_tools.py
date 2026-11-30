@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from typing import Any
 
 from google.adk.tools import FunctionTool, ToolContext
@@ -252,7 +252,7 @@ def create_critical_incident_ticket(
         incident_id=incident_id,
         severity=req.severity,
         affected_service=req.affected_service,
-        created_at=datetime.now(timezone.utc).isoformat(),
+        created_at=datetime.now(UTC).isoformat(),
     ).model_dump()
 
 
@@ -349,7 +349,10 @@ def rollback_production_deployment(
         service_name=req.service_name,
         rolled_back_to=req.target_version,
         incident_id=req.incident_id,
-        audit_note=f"Synthetic traffic shifted to {req.target_version}. Justification: {req.justification}",
+        audit_note=(
+            f"Synthetic traffic shifted to {req.target_version}. "
+            f"Justification: {req.justification}"
+        ),
     ).model_dump()
 
 
